@@ -418,7 +418,8 @@
             display: flex;
             gap: 18px;
             overflow-x: auto;
-            scroll-behavior: smooth;
+            /* scroll-behavior: smooth removed: the JS already passes behavior: "smooth" for arrows/dots,
+               and CSS smooth + snap can animate the off-screen track during load (can break LCP) */
             scroll-snap-type: x mandatory;
             scrollbar-width: none;
             -ms-overflow-style: none;
