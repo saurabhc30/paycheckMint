@@ -12,7 +12,7 @@
     /* Brand */
     --primary: #176B5B;
     --primary-dark: #0F5145;
-    --accent: #C9922E;
+    --accent: #9A6B12; /* darkened for AA contrast on white (4.68:1) */
 
     /* Backgrounds */
     --page-bg: #F7F8F6;
@@ -326,8 +326,6 @@ textarea:focus-visible {
     width: 100%;
     background: rgba(255, 255, 255, 0.97);
     border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     transition: box-shadow var(--transition-fast);
 }
 
@@ -1132,4 +1130,18 @@ textarea:focus-visible {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+/* =========================================================
+   9. TOUCH TARGET FIXES (PageSpeed accessibility)
+   ========================================================= */
+
+.pm-footer-links a,
+.pm-footer-legal a {
+    display: inline-block;
+    padding-block: 6px;
+}
+
+.pm-footer-links {
+    gap: 2px;
 }

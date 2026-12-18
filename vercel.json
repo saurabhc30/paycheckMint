@@ -12,5 +12,16 @@
       "destination": "https://paycheckmint.com/:path*",
       "permanent": true
     }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.(css|js|json|ico|svg|png|jpg|jpeg|webp|woff2)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
   ]
 }
