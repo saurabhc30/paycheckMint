@@ -475,30 +475,35 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 6px;
+            gap: 0;
             flex: 1;
         }
 
+        /* 24x24 touch target; the visible dot is drawn by ::before */
         .pm-carousel-dot {
-            width: 7px;
-            height: 7px;
+            position: relative;
+            width: 24px;
+            height: 24px;
             padding: 0;
             border: 0;
-            border-radius: 50%;
-            background: #CBD5D0;
+            background: transparent;
             cursor: pointer;
-            transition: width .2s ease, background .2s ease;
-            position: relative;
         }
 
-        /* larger invisible tap area, no layout change */
         .pm-carousel-dot::before {
             content: "";
             position: absolute;
-            inset: -9px -5px;
+            top: 50%;
+            left: 50%;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #CBD5D0;
+            transform: translate(-50%, -50%);
+            transition: background .2s ease;
         }
 
-        .pm-carousel-dot.active {
+        .pm-carousel-dot.active::before {
             width: 22px;
             border-radius: 10px;
             background: var(--home-primary);
@@ -592,8 +597,12 @@
             line-height: 1.6;
         }
 
+        .pm-tool-card.featured h3 {
+            color: #fff;
+        }
+
         .pm-tool-card.featured p {
-            color: rgba(255, 255, 255, .76);
+            color: rgba(255, 255, 255, .88);
         }
 
         .pm-tool-link {
@@ -998,6 +1007,7 @@
         }
 
         .pm-final-box h2 {
+            color: #fff;
             position: relative;
             z-index: 2;
             max-width: 650px;
@@ -1012,7 +1022,7 @@
             z-index: 2;
             max-width: 620px;
             margin: 14px 0 0;
-            color: rgba(255, 255, 255, .78);
+            color: rgba(255, 255, 255, .88);
             line-height: 1.65;
         }
 
@@ -1210,7 +1220,7 @@
             }
 
             .pm-carousel-dots {
-                gap: 5px;
+                gap: 0;
             }
 
             .pm-final-actions {
