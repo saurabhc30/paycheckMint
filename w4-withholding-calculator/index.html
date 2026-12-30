@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W-4 Withholding Calculator 2026 &amp; 2027 | PaycheckMint</title>
+<meta name="description" content="Free W-4 withholding calculator for 2026 and 2027. Estimate federal tax withheld per paycheck, check for a refund or balance due, and find your extra withholding amount.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://paycheckmint.com/w4-withholding-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="W-4 Withholding Calculator 2026 &amp; 2027 | PaycheckMint">
+<meta property="og:description" content="Free W-4 withholding calculator for 2026 and 2027. Estimate federal tax withheld per paycheck, check for a refund or balance due, and find your extra withholding amount.">
+<meta property="og:url" content="https://paycheckmint.com/w4-withholding-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/icon.ico">
+<link rel="stylesheet" href="/style.css">
+<style>
+        /* =========================================================
+           WEEKLY PAYCHECK CALCULATOR
+           PAGE-SPECIFIC DESIGN
+        ========================================================= */
+
+        :root {
+            --wpc-green: #176b5b;
+            --wpc-green-dark: #0f5145;
+            --wpc-green-light: #eaf4f1;
+            --wpc-gold: #c9922e;
+            --wpc-bg: #f6f5f1;
+            --wpc-white: #ffffff;
+            --wpc-text: #17221f;
+            --wpc-muted: #697570;
+            --wpc-border: #dfe5e2;
+            --wpc-danger: #b84c4c;
+            --wpc-radius: 16px;
+            --wpc-shadow: 0 10px 35px rgba(23, 44, 38, .08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--wpc-bg);
+            color: var(--wpc-text);
+        }
+
+        .wpc-page {
+            width: 100%;
+        }
+
+        .wpc-container {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .wpc-hero {
+            padding: 54px 0 34px;
+        }
+
+        .wpc-breadcrumb {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            color: var(--wpc-muted);
+            font-size: 14px;
+        }
+
+        .wpc-breadcrumb a {
+            color: var(--wpc-green);
+            text-decoration: none;
+        }
+
+        .wpc-breadcrumb span {
+            color: #9ba5a1;
+        }
+
+        .wpc-hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 330px;
+            gap: 42px;
+            align-items: end;
+        }
+
+        .wpc-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 13px;
+            color: var(--wpc-green);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .wpc-eyebrow::before {
+            content: "";
+            width: 24px;
+            height: 2px;
+            background: var(--wpc-gold);
+        }
+
+        .wpc-hero h1 {
+            max-width: 760px;
+            margin: 0 0 17px;
+            font-size: clamp(34px, 5vw, 56px);
+            line-height: 1.04;
+            letter-spacing: -.035em;
+        }
+
+        .wpc-hero-text {
+            max-width: 750px;
+            margin: 0;
+            color: #596761;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .wpc-hero-note {
+            padding: 20px;
+            background: var(--wpc-white);
+            border: 1px solid var(--wpc-border);
+            border-radius: var(--wpc-radius);
+            box-shadow: 0 7px 25px rgba(23, 44, 38, .045);
+        }
+
+        .wpc-hero-note strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 17px;
+        }
+
+        .wpc-hero-note p {
+            margin: 0;
+            color: var(--wpc-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* =========================================================
+           CALCULATOR GRID
+        ========================================================= */
+
+        .wpc-calculator-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.12fr) minmax(350px, .88fr);
+            gap: 24px;
+            align-items: start;
+            margin: 10px auto 60px;
+        }
+
+        .wpc-form {
+            min-width: 0;
+            background: var(--wpc-white);
+            border: 1px solid var(--wpc-border);
+            border-radius: var(--wpc-radius);
+            box-shadow: var(--wpc-shadow);
+            overflow: hidden;
+        }
+
+        .wpc-form-header {
+            padding: 25px 26px;
+            border-bottom: 1px solid var(--wpc-border);
+        }
+
+        .wpc-form-header h2 {
+            margin: 0 0 7px;
+            font-size: 22px;
+            letter-spacing: -.02em;
+        }
+
+        .wpc-form-header p {
+            margin: 0;
+            color: var(--wpc-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .wpc-form-body {
+            padding: 26px;
+        }
+
+        .wpc-section {
+            padding-bottom: 28px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid #edf0ee;
+        }
+
+        .wpc-section:last-child {
+            padding-bottom: 0;
+            margin-bottom: 0;
+            border-bottom: 0;
+        }
+
+        .wpc-section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 19px;
+            font-size: 17px;
+        }
+
+        .wpc-section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--wpc-green-light);
+            color: var(--wpc-green);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        /* =========================================================
+           TOGGLE
+        ========================================================= */
+
+        .wpc-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 4px;
+            margin-bottom: 20px;
+            background: #f0f3f1;
+            border-radius: 10px;
+        }
+
+        .wpc-toggle button {
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: #66736e;
+            padding: 11px 12px;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .wpc-toggle button.active {
+            background: var(--wpc-white);
+            color: var(--wpc-green-dark);
+            box-shadow: 0 2px 8px rgba(20, 40, 35, .08);
+        }
+
+        /* =========================================================
+           FIELDS
+        ========================================================= */
+
+        .wpc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .wpc-field {
+            min-width: 0;
+        }
+
+        .wpc-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .wpc-field label {
+            display: block;
+            margin-bottom: 7px;
+            color: #36433e;
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .wpc-input,
+        .wpc-select {
+            width: 100%;
+            height: 46px;
+            padding: 0 12px;
+            border: 1px solid #d6dfdb;
+            border-radius: 9px;
+            background: #fff;
+            color: var(--wpc-text);
+            font: inherit;
+            font-size: 15px;
+            outline: none;
+            transition:
+                border-color .15s ease,
+                box-shadow .15s ease;
+        }
+
+        .wpc-input:focus,
+        .wpc-select:focus {
+            border-color: var(--wpc-green);
+            box-shadow: 0 0 0 3px rgba(23, 107, 91, .10);
+        }
+
+        .wpc-input-wrap {
+            position: relative;
+        }
+
+        .wpc-prefix {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6d7975;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .wpc-input.has-prefix {
+            padding-left: 30px;
+        }
+
+        .wpc-field-help {
+            margin-top: 7px;
+            color: #89938f;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        /* =========================================================
+           RESULT PANEL — RIGHT
+        ========================================================= */
+
+        .wpc-result {
+            position: sticky;
+            top: 20px;
+            min-width: 0;
+            overflow: hidden;
+            border-radius: var(--wpc-radius);
+            background: var(--wpc-green);
+            color: #fff;
+            box-shadow: 0 16px 42px rgba(23, 107, 91, .20);
+        }
+
+        .wpc-result-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 27px 27px 23px;
+        }
+
+        .wpc-result-label {
+            margin-bottom: 6px;
+            color: rgba(255, 255, 255, .72);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .wpc-net-pay {
+            font-size: clamp(34px, 5vw, 47px);
+            font-weight: 850;
+            line-height: 1;
+            letter-spacing: -.045em;
+        }
+
+        .wpc-net-subtitle {
+            margin-top: 8px;
+            color: rgba(255, 255, 255, .68);
+            font-size: 13px;
+        }
+
+        .wpc-result-period {
+            align-self: flex-start;
+            padding: 7px 10px;
+            border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, .07);
+            color: rgba(255, 255, 255, .78);
+            white-space: nowrap;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .wpc-result-rate {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 14px 27px;
+            border-top: 1px solid rgba(255, 255, 255, .10);
+            border-bottom: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(0, 0, 0, .08);
+            color: rgba(255, 255, 255, .72);
+            font-size: 13px;
+        }
+
+        .wpc-result-rate strong {
+            color: #fff;
+        }
+
+        .wpc-breakdown {
+            padding: 22px 27px 10px;
+        }
+
+        .wpc-breakdown-title {
+            margin-bottom: 13px;
+            color: rgba(255, 255, 255, .55);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .wpc-breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 9px 0;
+            color: rgba(255, 255, 255, .82);
+            font-size: 14px;
+        }
+
+        .wpc-breakdown-name {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .wpc-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .38);
+        }
+
+        .wpc-breakdown-value {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .wpc-chart-wrap {
+            padding: 4px 27px 18px;
+        }
+
+        .wpc-chart {
+            width: 170px;
+            height: 170px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background:
+                conic-gradient(#fff 0deg,
+                    #fff 0deg);
+            position: relative;
+        }
+
+        .wpc-chart::after {
+            content: "";
+            position: absolute;
+            inset: 28px;
+            border-radius: 50%;
+            background: var(--wpc-green);
+        }
+
+        .wpc-chart-center {
+            position: absolute;
+            z-index: 2;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .wpc-chart-center strong {
+            font-size: 18px;
+        }
+
+        .wpc-chart-center span {
+            color: rgba(255, 255, 255, .6);
+            font-size: 10px;
+        }
+
+        .wpc-chart-caption {
+            margin-top: -2px;
+            text-align: center;
+            color: rgba(255, 255, 255, .55);
+            font-size: 11px;
+        }
+
+        .wpc-result-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+            padding: 18px 20px 20px;
+            background: rgba(0, 0, 0, .10);
+        }
+
+        .wpc-summary-card {
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .045);
+        }
+
+        .wpc-summary-card span {
+            display: block;
+            margin-bottom: 4px;
+            color: rgba(255, 255, 255, .52);
+            font-size: 10px;
+        }
+
+        .wpc-summary-card strong {
+            font-size: 14px;
+        }
+
+        /* =========================================================
+           UPDATE ANIMATION
+        ========================================================= */
+
+        .wpc-result.is-updating .wpc-net-pay {
+            opacity: .65;
+            transform: translateY(2px);
+        }
+
+        .wpc-net-pay {
+            transition:
+                opacity .12s ease,
+                transform .12s ease;
+        }
+
+        /* =========================================================
+           CONTENT
+        ========================================================= */
+
+        .wpc-content-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: 35px;
+            align-items: start;
+            margin-bottom: 70px;
+        }
+
+        .wpc-article {
+            min-width: 0;
+            padding: 34px;
+            background: var(--wpc-white);
+            border: 1px solid var(--wpc-border);
+            border-radius: var(--wpc-radius);
+        }
+
+        .wpc-article h2 {
+            margin: 0 0 15px;
+            font-size: 28px;
+            letter-spacing: -.025em;
+        }
+
+        .wpc-article h3 {
+            margin: 32px 0 12px;
+            font-size: 21px;
+        }
+
+        .wpc-article p {
+            margin: 0 0 17px;
+            color: #53615c;
+            font-size: 16px;
+            line-height: 1.75;
+        }
+
+        .wpc-article ul,
+        .wpc-article ol {
+            margin: 0 0 20px;
+            padding-left: 22px;
+            color: #53615c;
+            line-height: 1.75;
+        }
+
+        .wpc-article li {
+            margin-bottom: 7px;
+        }
+
+        .wpc-formula {
+            margin: 22px 0;
+            padding: 18px 20px;
+            border-left: 4px solid var(--wpc-gold);
+            border-radius: 8px;
+            background: #f7f5ed;
+            color: #36433e;
+            font-weight: 700;
+        }
+
+        .wpc-info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0 25px;
+            font-size: 14px;
+        }
+
+        .wpc-info-table th,
+        .wpc-info-table td {
+            padding: 12px 13px;
+            border: 1px solid var(--wpc-border);
+            text-align: left;
+        }
+
+        .wpc-info-table th {
+            background: #f2f5f3;
+            color: #34423d;
+        }
+
+        /* =========================================================
+           SIDEBAR
+        ========================================================= */
+
+        .wpc-sidebar {
+            position: sticky;
+            top: 20px;
+        }
+
+        .wpc-sidebar-card {
+            padding: 22px;
+            margin-bottom: 15px;
+            background: #fff;
+            border: 1px solid var(--wpc-border);
+            border-radius: 14px;
+        }
+
+        .wpc-sidebar-card h3 {
+            margin: 0 0 12px;
+            font-size: 17px;
+        }
+
+        .wpc-sidebar-card p {
+            margin: 0 0 15px;
+            color: var(--wpc-muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .wpc-sidebar-links {
+            display: grid;
+            gap: 8px;
+        }
+
+        .wpc-sidebar-links a {
+            display: block;
+            padding: 10px 11px;
+            border-radius: 8px;
+            background: #f4f7f5;
+            color: var(--wpc-green-dark);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .wpc-sidebar-links a:hover {
+            background: var(--wpc-green-light);
+        }
+
+        /* =========================================================
+           FAQ
+        ========================================================= */
+
+        .wpc-faq {
+            margin-top: 32px;
+        }
+
+        .wpc-faq-item {
+            border-top: 1px solid var(--wpc-border);
+        }
+
+        .wpc-faq-item:last-child {
+            border-bottom: 1px solid var(--wpc-border);
+        }
+
+        .wpc-faq-item summary {
+            padding: 17px 0;
+            cursor: pointer;
+            list-style: none;
+            font-weight: 750;
+        }
+
+        .wpc-faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .wpc-faq-item p {
+            padding-bottom: 17px;
+            margin: 0;
+        }
+
+        /* =========================================================
+           DISCLAIMER
+        ========================================================= */
+
+        .wpc-disclaimer {
+            margin-top: 24px;
+            padding: 18px;
+            border: 1px solid #e4dfcc;
+            border-radius: 10px;
+            background: #faf8f0;
+            color: #686352;
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        /* =========================================================
+           MOBILE
+        ========================================================= */
+
+        @media (max-width: 950px) {
+
+            .wpc-hero-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .wpc-hero-note {
+                max-width: 520px;
+            }
+
+            .wpc-calculator-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wpc-form {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            .wpc-result {
+                grid-column: 1;
+                grid-row: 2;
+                position: relative;
+                top: auto;
+            }
+
+            .wpc-content-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .wpc-sidebar {
+                position: relative;
+                top: auto;
+            }
+
+        }
+
+        @media (max-width: 640px) {
+
+            .wpc-container {
+                width: min(100% - 22px, 1180px);
+            }
+
+            .wpc-hero {
+                padding-top: 32px;
+            }
+
+            .wpc-hero h1 {
+                font-size: 36px;
+            }
+
+            .wpc-hero-text {
+                font-size: 16px;
+            }
+
+            .wpc-form-header,
+            .wpc-form-body {
+                padding: 20px;
+            }
+
+            .wpc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wpc-field.full {
+                grid-column: auto;
+            }
+
+            .wpc-result-header {
+                padding: 22px 20px;
+            }
+
+            .wpc-breakdown {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .wpc-chart-wrap {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .wpc-result-summary {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            .wpc-article {
+                padding: 23px 20px;
+            }
+
+            .wpc-article h2 {
+                font-size: 25px;
+            }
+
+            .wpc-info-table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+
+        }
+    </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "W-4 Withholding Calculator", "url": "https://paycheckmint.com/w4-withholding-calculator/", "description": "Free W-4 withholding calculator for 2026 and 2027. Estimate federal tax withheld per paycheck, check for a refund or balance due, and find your extra withholding amount.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckmint.com/"}, {"@type": "ListItem", "position": 2, "name": "W-4 Withholding Calculator", "item": "https://paycheckmint.com/w4-withholding-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Form W-4?", "acceptedAnswer": {"@type": "Answer", "text": "It is the form you give your employer so payroll can work out how much federal income tax to withhold from your pay."}}, {"@type": "Question", "name": "How much is the Step 3 child amount?", "acceptedAnswer": {"@type": "Answer", "text": "It is $2,200 per qualifying child under 17 on the 2026 form and $2,300 on the 2027 form. Other dependents are $500. The amounts phase out above $200,000 of income, or $400,000 if married filing jointly."}}, {"@type": "Question", "name": "When should I submit a new W-4?", "acceptedAnswer": {"@type": "Answer", "text": "Review it after marriage, divorce, a new child, a second job, a large raise or a large refund or tax bill."}}, {"@type": "Question", "name": "What goes in Step 4(c)?", "acceptedAnswer": {"@type": "Answer", "text": "An extra dollar amount you want withheld from every paycheck."}}, {"@type": "Question", "name": "Does Form W-4 change Social Security or Medicare tax?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only affects federal income tax withholding."}}]}</script>
+
+<style>.wpc-result{position:static}</style>
+</head>
+<body>
+
+    <!-- =========================================================
+         SHARED NAVBAR
+    ========================================================= -->
+
+    <header class="pm-header" id="site-header">
+
+        <div class="pm-header-inner">
+
+            <a class="pm-brand" href="/" aria-label="PaycheckMint home">
+                Paycheck<span>Mint</span>
+            </a>
+
+            <nav class="pm-desktop-nav" aria-label="Main navigation">
+
+                <a class="pm-nav-link" href="/income/">
+                    Income
+                </a>
+
+                <div class="pm-nav-dropdown" data-dropdown>
+
+                    <button class="pm-nav-dropdown-button" type="button" aria-expanded="false">
+                        Finance
+
+                        <svg class="pm-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+
+                    <div class="pm-dropdown-menu">
+
+                        <span class="pm-dropdown-label">
+                            Explore
+                        </span>
+
+                        <a href="/finance/">
+                            <span>Finance Overview</span>
+                        </a>
+
+                        <a href="/income/">
+                            <span>Income & Earnings</span>
+                        </a>
+
+                        <a href="/finance/budgeting/">
+                            <span>Budgeting Guides</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="pm-nav-dropdown" data-dropdown>
+
+                    <button class="pm-nav-dropdown-button" type="button" aria-expanded="false">
+                        Calculators
+
+                        <svg class="pm-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+
+                    <div class="pm-dropdown-menu">
+
+                        <span class="pm-dropdown-label">
+                            Paycheck tools
+                        </span>
+
+                        <a href="/paycheck-tax-calculator/">
+                            Paycheck Tax Calculator
+                        </a>
+
+                        <a href="/take-home-pay-calculator/">
+                            Take-Home Pay Calculator
+                        </a>
+
+                        <a href="/hourly-paycheck-calculator/">
+                            Hourly Paycheck Calculator
+                        </a>
+
+                        <a href="/w4-withholding-calculator/">W-4 Withholding Calculator</a>
+
+<a href="/pay-raise-calculator/">Pay Raise Calculator</a>
+
+<a href="/bonus-tax-calculator/">Bonus Tax Calculator</a>
+
+<a href="/overtime-pay-calculator/">
+                            Overtime Pay Calculator
+                        </a>
+
+                        <a href="/salary-paycheck-calculator/">
+                            Salary Paycheck Calculator
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <a class="pm-nav-link" href="/finance/">
+                    Learn
+                </a>
+
+            </nav>
+
+            <div class="pm-nav-spacer"></div>
+
+            <button class="pm-search-button" id="searchToggle" type="button" aria-label="Open search"
+                aria-expanded="false" aria-controls="searchPanel">
+
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-4-4"></path>
+
+                </svg>
+
+            </button>
+
+            <a class="pm-header-cta" href="/paycheck-tax-calculator/">
+                Calculate paycheck
+            </a>
+
+            <button class="pm-mobile-toggle" id="mobileToggle" type="button" aria-label="Open navigation"
+                aria-expanded="false" aria-controls="mobileNav">
+                <svg id="mobileMenuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round">
+                    <path d="M4 6h16" />
+                    <path d="M4 12h16" />
+                    <path d="M4 18h16" />
+                </svg>
+            </button>
+
+        </div>
+
+        <!-- SEARCH PANEL -->
+
+        <div class="pm-search-panel" id="searchPanel">
+
+            <div class="pm-search-inner">
+
+                <div class="pm-search-field">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-4-4" />
+                    </svg>
+
+                    <input id="siteSearch" class="pm-search-input" type="search" autocomplete="off"
+                        placeholder="Search PaycheckMint..." aria-label="Search PaycheckMint">
+
+                    <button class="pm-search-close" id="searchClose" type="button" aria-label="Close search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 6l12 12" />
+                            <path d="M18 6 6 18" />
+                        </svg>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="pm-search-results" id="searchResults"></div>
+
+        </div>
+
+        <!-- MOBILE NAV -->
+
+        <nav class="pm-mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+
+            <div class="pm-mobile-nav-inner">
+
+                <a href="/">
+                    Home
+                </a>
+
+                <a href="/income/">
+                    Income
+                </a>
+
+                <button class="pm-mobile-finance-button" id="mobileFinanceToggle" type="button" aria-expanded="false">
+                    <span>Finance</span>
+
+                    <svg class="pm-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="pm-mobile-finance-links" id="mobileFinanceLinks">
+
+                    <a href="/finance/">
+                        Finance Overview
+                    </a>
+
+                    <a href="/income/">
+                        Income & Earnings
+                    </a>
+
+                </div>
+
+                <a href="/paycheck-tax-calculator/">
+                    Paycheck Tax Calculator
+                </a>
+
+                <a href="/take-home-pay-calculator/">
+                    Take-Home Pay Calculator
+                </a>
+
+                <a href="/hourly-paycheck-calculator/">
+                    Hourly Paycheck Calculator
+                </a>
+
+                <a href="/w4-withholding-calculator/">W-4 Withholding Calculator</a>
+
+<a href="/pay-raise-calculator/">Pay Raise Calculator</a>
+
+<a href="/bonus-tax-calculator/">Bonus Tax Calculator</a>
+
+<a href="/overtime-pay-calculator/">
+                    Overtime Pay Calculator
+                </a>
+
+                <a href="/salary-paycheck-calculator/">
+                    Salary Paycheck Calculator
+                </a>
+
+                <a href="/weekly-paycheck-calculator/">
+                    Weekly Paycheck Calculator
+                </a>
+
+                <a href="/biweekly-paycheck-calculator/">
+                    Biweekly Paycheck Calculator
+                </a>
+
+                <a href="/monthly-paycheck-calculator/">
+                    Monthly Paycheck Calculator
+                </a>
+
+                <div class="pm-mobile-search-row">
+
+                    <button class="pm-button-secondary" id="mobileSearchButton" type="button">
+                        Search PaycheckMint
+                    </button>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main class="wpc-page">
+
+        <!-- =====================================================
+             HERO
+        ===================================================== -->
+
+        <section class="wpc-hero"><div class="wpc-container">
+<div class="wpc-breadcrumb"><a href="/">Home</a><span>/</span><a href="/paycheck-tax-calculator/">Paycheck Calculators</a><span>/</span><span>W-4 Withholding Calculator</span></div>
+<div class="wpc-hero-grid"><div><div class="wpc-eyebrow">2026 and 2027 paycheck tool</div><h1>W-4 Withholding Calculator</h1>
+<p class="wpc-hero-text">See how your Form W-4 changes federal withholding, and whether a full year of it points to a refund or a tax bill.</p></div>
+<div class="wpc-hero-note"><strong>Have a pay stub ready</strong><p>Use your gross pay and pre-tax deductions for one paycheck.</p></div></div></div></section>
+<section class="wpc-container"><div class="wpc-calculator-grid">
+<section class="wpc-form"><div class="wpc-form-header"><h2>Enter your W-4 details</h2><p>Results assume a full year of paychecks.</p></div><div class="wpc-form-body">
+<div class="wpc-section"><h3 class="wpc-section-title"><span class="wpc-section-number">1</span>Your paycheck</h3><div class="wpc-grid"><div class="wpc-field"><label for="year">Tax year</label><select class="wpc-select" id="year"><option value="2027">2027</option><option value="2026">2026</option></select></div><div class="wpc-field"><label for="freq">Pay frequency</label><select class="wpc-select" id="freq"><option value="26">Biweekly</option><option value="52">Weekly</option><option value="24">Semimonthly</option><option value="12">Monthly</option></select></div><div class="wpc-field"><label for="gross">Gross pay per paycheck</label><div class="wpc-input-wrap"><span class="wpc-prefix">$</span><input class="wpc-input has-prefix" id="gross" type="number" min="0" step="any" inputmode="decimal" value="2500"></div></div><div class="wpc-field"><label for="pre">Pre-tax 401(k) per paycheck</label><div class="wpc-input-wrap"><span class="wpc-prefix">$</span><input class="wpc-input has-prefix" id="pre" type="number" min="0" step="any" inputmode="decimal" value="0"></div></div></div></div>
+<div class="wpc-section"><h3 class="wpc-section-title"><span class="wpc-section-number">2</span>W-4 Steps 1 to 3</h3><div class="wpc-grid"><div class="wpc-field"><label for="status">Step 1(c): filing status</label><select class="wpc-select" id="status"><option value="single">Single or married filing separately</option><option value="married">Married filing jointly</option><option value="hoh">Head of household</option></select></div><div class="wpc-field"><label for="two">Step 2(c): two-jobs box</label><select class="wpc-select" id="two"><option value="0">Not checked</option><option value="1">Checked</option></select></div><div class="wpc-field"><label for="kids">Children under 17</label><div class="wpc-input-wrap"><input class="wpc-input" id="kids" type="number" min="0" step="any" inputmode="decimal" value="0"></div></div><div class="wpc-field"><label for="deps">Other dependents</label><div class="wpc-input-wrap"><input class="wpc-input" id="deps" type="number" min="0" step="any" inputmode="decimal" value="0"></div></div></div></div>
+<div class="wpc-section"><h3 class="wpc-section-title"><span class="wpc-section-number">3</span>W-4 Step 4</h3><div class="wpc-grid"><div class="wpc-field"><label for="a4">4(a): other yearly income</label><div class="wpc-input-wrap"><span class="wpc-prefix">$</span><input class="wpc-input has-prefix" id="a4" type="number" min="0" step="any" inputmode="decimal" value="0"></div></div><div class="wpc-field"><label for="b4">4(b): yearly deductions from the W-4 worksheet</label><div class="wpc-input-wrap"><span class="wpc-prefix">$</span><input class="wpc-input has-prefix" id="b4" type="number" min="0" step="any" inputmode="decimal" value="0"></div></div><div class="wpc-field"><label for="c4">4(c): extra per paycheck</label><div class="wpc-input-wrap"><span class="wpc-prefix">$</span><input class="wpc-input has-prefix" id="c4" type="number" min="0" step="any" inputmode="decimal" value="0"></div></div></div></div>
+<div class="wpc-section"><h3 class="wpc-section-title"><span class="wpc-section-number">4</span>Other jobs in your household</h3><div class="wpc-grid"><div class="wpc-field"><label for="owage">Other yearly wages, including spouse</label><div class="wpc-input-wrap"><span class="wpc-prefix">$</span><input class="wpc-input has-prefix" id="owage" type="number" min="0" step="any" inputmode="decimal" value="0"></div></div><div class="wpc-field"><label for="owh">Federal tax withheld on those wages per year</label><div class="wpc-input-wrap"><span class="wpc-prefix">$</span><input class="wpc-input has-prefix" id="owh" type="number" min="0" step="any" inputmode="decimal" value="0"></div></div></div></div>
+</div></section>
+<aside class="wpc-result" aria-live="polite"><div class="wpc-result-header"><div><div class="wpc-result-label">Federal tax withheld per paycheck</div><div class="wpc-net-pay" id="per"></div><div class="wpc-net-subtitle" id="verdict"></div></div></div>
+<div style="padding:8px 20px 16px"><strong style="display:block;text-align:center;font-size:14px">Where each paycheck goes</strong><div class="pm-donut"><svg id="pie" viewBox="-110 -110 220 220" role="group" aria-label="Paycheck donut chart"></svg><div id="pieInfo"></div></div><ul id="pieLegend"></ul></div>
+<div class="wpc-breakdown"><div class="wpc-breakdown-row"><span class="wpc-breakdown-name"><i class="wpc-dot"></i>Federal tax withheld per year</span><span class="wpc-breakdown-value" id="annual"></span></div><div class="wpc-breakdown-row"><span class="wpc-breakdown-name"><i class="wpc-dot"></i>Estimated federal tax for the year</span><span class="wpc-breakdown-value" id="liab"></span></div><div class="wpc-breakdown-row"><span class="wpc-breakdown-name"><i class="wpc-dot"></i>Difference</span><span class="wpc-breakdown-value" id="diffv"></span></div><div class="wpc-breakdown-row"><span class="wpc-breakdown-name"><i class="wpc-dot"></i>Additional Step 4(c) per paycheck</span><span class="wpc-breakdown-value" id="extra"></span></div></div></aside></div></section>
+<section class="wpc-container"><div class="wpc-content-layout"><article class="wpc-article">
+<h2>How W-4 withholding is calculated</h2>
+<p>Payroll multiplies your taxable pay by the number of paychecks, adds Step 4(a), subtracts Step 4(b), applies the IRS percentage method for your filing status, subtracts your Step 3 credits, divides by the number of paychecks and adds Step 4(c).</p>
+<h2>How to fill out Form W-4</h2>
+<p><strong>Step 1</strong> is your personal information and filing status. <strong>Step 2</strong> covers multiple jobs or a working spouse. <strong>Step 3</strong> is for dependents and other credits. <strong>Step 4</strong> covers other income, deductions and extra withholding. <strong>Step 5</strong> is your signature. Only Steps 1 and 5 are required.</p>
+<h2>Refund or balance due?</h2>
+<p>A large refund means more was withheld than needed. A balance due means too little was withheld, and a penalty can apply. To withhold more, enter the suggested amount in Step 4(c). To withhold less, check that your dependents and deductions are entered.</p>
+<h2>Two jobs or a working spouse</h2>
+<p>Each job’s payroll does not know about the other. The Step 2(c) box works best when two jobs pay similar amounts. Claim Steps 3 and 4(b) on only one Form W-4, usually for the higher-paying job.</p>
+<h2>Limits of this estimate</h2>
+<p>It assumes wage income for a full year and a 2020 or later Form W-4. It does not handle exempt status, state withholding, refundable credits, or pay and withholding already received this year. For a midyear checkup, use the <a href="https://www.irs.gov/individuals/tax-withholding-estimator">IRS Tax Withholding Estimator</a>. See also <a href="https://www.irs.gov/forms-pubs/about-form-w-4">Form W-4</a> and <a href="https://www.irs.gov/publications/p15t">Publication 15-T</a>. This is not tax advice.</p>
+<div class="wpc-faq"><h2>Frequently asked questions</h2><details class="wpc-faq-item"><summary>What is Form W-4?</summary><p>It is the form you give your employer so payroll can work out how much federal income tax to withhold from your pay.</p></details><details class="wpc-faq-item"><summary>How much is the Step 3 child amount?</summary><p>It is $2,200 per qualifying child under 17 on the 2026 form and $2,300 on the 2027 form. Other dependents are $500. The amounts phase out above $200,000 of income, or $400,000 if married filing jointly.</p></details><details class="wpc-faq-item"><summary>When should I submit a new W-4?</summary><p>Review it after marriage, divorce, a new child, a second job, a large raise or a large refund or tax bill.</p></details><details class="wpc-faq-item"><summary>What goes in Step 4(c)?</summary><p>An extra dollar amount you want withheld from every paycheck.</p></details><details class="wpc-faq-item"><summary>Does Form W-4 change Social Security or Medicare tax?</summary><p>No. It only affects federal income tax withholding.</p></details></div></article>
+<aside class="wpc-sidebar"><div class="wpc-sidebar-card"><h3>Paycheck tools</h3><div class="wpc-sidebar-links"><a href="/paycheck-tax-calculator/">Paycheck Tax Calculator</a><a href="/bonus-tax-calculator/">Bonus Tax Calculator</a><a href="/pay-raise-calculator/">Pay Raise Calculator</a><a href="/take-home-pay-calculator/">Take-Home Pay Calculator</a></div></div></aside></div></section>
+</main>
+<footer class="pm-footer">
+
+        <div class="pm-footer-inner">
+
+            <div class="pm-footer-main">
+
+                <div class="pm-footer-grid">
+
+                    <div class="pm-footer-brand-column">
+
+                        <a class="pm-footer-brand" href="/">
+                            Paycheck<span>Mint</span>
+                        </a>
+
+                        <p class="pm-footer-description">
+                            Practical personal finance guides, paycheck tools,
+                            and calculators to help you make informed money decisions.
+                        </p>
+
+                    </div>
+
+                    <div>
+                        <h3 class="pm-footer-heading">Money</h3>
+
+                        <ul class="pm-footer-links">
+                            <li><a href="/income/">Income</a></li>
+                            <li><a href="/paycheck-tax-calculator/">Paycheck Calculator</a></li>
+                            <li><a href="/take-home-pay-calculator/">Take-Home Pay</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="pm-footer-heading">Finance</h3>
+
+                        <ul class="pm-footer-links">
+                            <li><a href="/finance/taxes/">Taxes</a></li>
+                            <li><a href="/finance/budgeting/">Budgeting</a></li>
+                            <li><a href="/finance/credit-debt/">Credit &amp; Debt</a></li>
+                            <li><a href="/finance/investing/">Investing</a></li>
+                            <li><a href="/finance/insurance/">Insurance</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="pm-footer-heading">Company</h3>
+
+                        <ul class="pm-footer-links">
+                            <li><a href="/about/">About</a></li>
+                            <li><a href="/contact/">Contact</a></li>
+                            <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                            <li><a href="/terms/">Terms</a></li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="pm-footer-bottom">
+
+                <div class="pm-footer-copyright">
+                    © 2026 PaycheckMint. All rights reserved.
+                </div>
+
+                <div class="pm-footer-legal">
+                    <a href="/privacy-policy/">Privacy Policy</a>
+                    <a href="/terms/">Terms</a>
+                    <a href="/contact/">Contact</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+<style>
+#pie path{stroke:#176b5b;stroke-width:3;cursor:pointer;transition:transform .18s,opacity .18s}
+#pie.hovering path{opacity:.3}#pie.hovering path.on{opacity:1}
+.pm-donut{position:relative;max-width:230px;margin:14px auto}
+.pm-donut svg{display:block;width:100%;overflow:visible}
+#pieInfo{position:absolute;inset:27%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+#pieInfo small{font-size:11px;line-height:1.3;color:#cfe5de}#pieInfo strong{font-size:17px}
+#pieLegend{list-style:none;margin:0;padding:0;font-size:14px}
+#pieLegend li{display:grid;grid-template-columns:10px 1fr auto 48px;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;cursor:pointer}
+#pieLegend li.on{background:rgba(255,255,255,.12)}
+#pieLegend i{width:10px;height:10px;border-radius:50%}
+#pieLegend b{text-align:right}#pieLegend em{font-style:normal;font-size:12px;text-align:right;color:#cfe5de}
+@media (prefers-reduced-motion:reduce){#pie path{transition:none}}
+</style>
+<script>
+/* items: [label, value, color] */
+function drawPie(items){
+  const svg=document.getElementById('pie'),list=document.getElementById('pieLegend'),info=document.getElementById('pieInfo');
+  const data=items.filter(d=>d[1]>0),sum=data.reduce((a,d)=>a+d[1],0);
+  const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+  svg.innerHTML='';list.innerHTML='';svg.classList.remove('hovering');
+  const label=(n,v)=>{info.innerHTML=`<small>${n}</small><strong>${v}</strong>`;};
+  const rest=()=>label('Total',money(sum));
+  rest();
+  let angle=-Math.PI/2;
+  data.forEach(([name,value,color])=>{
+    const share=value/sum,end=angle+Math.min(share,.99999)*2*Math.PI,mid=(angle+end)/2;
+    const pt=a=>(100*Math.cos(a)).toFixed(3)+' '+(100*Math.sin(a)).toFixed(3);
+    const slice=document.createElementNS('http://www.w3.org/2000/svg','path');
+    const at=(r,q)=>(r*Math.cos(q)).toFixed(3)+' '+(r*Math.sin(q)).toFixed(3), big=share>.5?1:0;
+    slice.setAttribute('d',`M${at(100,angle)}A100 100 0 ${big} 1 ${at(100,end)}L${at(66,end)}A66 66 0 ${big} 0 ${at(66,angle)}Z`);
+    slice.setAttribute('fill',color);slice.setAttribute('tabindex','0');
+    const text=`${name}: ${money(value)} (${(share*100).toFixed(1)}%)`;
+    slice.setAttribute('aria-label',text);
+    const row=document.createElement('li');
+    row.innerHTML=`<i style="background:${color}"></i><span>${name}</span><b>${money(value)}</b><em>${(share*100).toFixed(1)}%</em>`;
+    const toggle=on=>{
+      svg.classList.toggle('hovering',on);slice.classList.toggle('on',on);row.classList.toggle('on',on);
+      slice.style.transform=on?`translate(${7*Math.cos(mid)}px,${7*Math.sin(mid)}px)`:'';
+      if(on)label(name,money(value));else rest();
+    };
+    [slice,row].forEach(el=>{
+      el.addEventListener('pointerenter',()=>toggle(true));el.addEventListener('pointerleave',()=>toggle(false));
+      el.addEventListener('focus',()=>toggle(true));el.addEventListener('blur',()=>toggle(false));
+    });
+    svg.appendChild(slice);list.appendChild(row);angle=end;
+  });
+}
+</script>
+<script>
+const RATES=[.10,.12,.22,.24,.32,.35,.37];
+const TAX={
+2026:{base:184500,std:{single:16100,married:32200,hoh:24150},top:{
+single:[12400,50400,105700,201775,256225,640600],
+married:[24800,100800,211400,403550,512450,768700],
+hoh:[17700,67450,105700,201750,256200,640600]}},
+2027:{base:192300,std:{single:16600,married:33200,hoh:24925},top:{
+single:[12800,52025,109125,208325,264550,661375],
+married:[25600,104050,218250,416650,529100,793650],
+hoh:[18250,69650,109100,208300,264550,661350]}}};
+function bracketTax(income,y,s,d){let tax=0,low=0;
+  [...TAX[y].top[s].map(t=>t/d),Infinity].forEach((high,i)=>{tax+=Math.max(0,Math.min(income,high)-low)*RATES[i];low=high;});return tax;}
+function calcW4(v){
+  const n=v.freq, d=v.two?2:1, wages=Math.max(0,v.gross-v.pre)*n, total=wages+v.owage+v.a4;
+  const full=v.kids*(v.year===2027?2300:2200)+v.deps*500;
+  const credit=Math.max(0,full-50*Math.ceil(Math.max(0,total-(v.status==='married'?400000:200000))/1000));
+  const std=TAX[v.year].std[v.status];
+  const tentative=bracketTax(Math.max(0,wages+v.a4-v.b4-std/d),v.year,v.status,d);
+  const per=Math.max(0,tentative-credit)/n+v.c4;
+  const annual=per*n+v.owh;
+  const liab=Math.max(0,bracketTax(Math.max(0,total-v.b4-std),v.year,v.status,1)-credit);
+  const diff=annual-liab;
+  const ss=.062*Math.min(v.gross*n,TAX[v.year].base)/n, med=(.0145*v.gross*n+.009*Math.max(0,v.gross*n-200000))/n;
+  return {per,annual,liab,diff,extra:Math.ceil(Math.max(0,-diff)/n),ss,med,pre:v.pre,net:v.gross-v.pre-per-ss-med};
+}
+(function(){
+  const $=id=>document.getElementById(id), money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+  $('year').value=new Date().getFullYear()>=2026?'2027':'2026';
+  function update(){
+    const v={status:$('status').value};
+    ['year','freq','gross','pre','two','kids','deps','a4','b4','c4','owage','owh'].forEach(i=>v[i]=Math.max(0,parseFloat($(i).value)||0));
+    const r=calcW4(v);
+    ['per','annual','liab','extra'].forEach(i=>$(i).textContent=money(r[i]));
+    $('diffv').textContent=money(Math.abs(r.diff));
+    $('verdict').textContent=Math.abs(r.diff)<1?'On track for the year':(r.diff>0?'Possible refund of ':'Possible balance due of ')+money(Math.abs(r.diff));
+    drawPie([['Pay after these items',r.net,'#8ff0c4'],['401(k)',r.pre,'#c7b8ff'],['Federal tax',r.per,'#ffd166'],['Social Security',r.ss,'#7fc8f8'],['Medicare',r.med,'#f7a8c4']]);
+  }
+  document.querySelector('.wpc-form').addEventListener('input',update);
+  update();
+})();
+</script>
+<script>
+
+        (function () {
+
+            "use strict";
+
+
+            /* =====================================================
+               1. ASYNC COMPONENT LOADER
+            ===================================================== */
+
+            document.addEventListener(
+                "DOMContentLoaded",
+                function () {
+                    loadSharedComponents();
+                }
+            );
+
+
+            async function loadSharedComponents() {
+
+                const navbar =
+                    document.getElementById(
+                        "site-navbar"
+                    );
+
+                const footer =
+                    document.getElementById(
+                        "site-footer"
+                    );
+
+
+                try {
+
+                    const requests = [];
+
+
+                    if (navbar) {
+
+                        requests.push(
+
+                            fetch(
+                                "/components/navbar.html"
+                            )
+
+                                .then(
+                                    res =>
+                                        res.ok
+                                            ? res.text()
+                                            : Promise.reject(
+                                                "Navbar 404"
+                                            )
+                                )
+
+                                .then(
+                                    html => {
+                                        navbar.innerHTML =
+                                            html;
+                                    }
+                                )
+
+                        );
+
+                    }
+
+
+                    if (footer) {
+
+                        requests.push(
+
+                            fetch(
+                                "/components/footer.html"
+                            )
+
+                                .then(
+                                    res =>
+                                        res.ok
+                                            ? res.text()
+                                            : Promise.reject(
+                                                "Footer 404"
+                                            )
+                                )
+
+                                .then(
+                                    html => {
+                                        footer.innerHTML =
+                                            html;
+                                    }
+                                )
+
+                        );
+
+                    }
+
+
+                    await Promise.all(
+                        requests
+                    );
+
+
+                    setupScrollHeader();
+
+                }
+
+                catch (error) {
+
+                    console.error(
+                        "Component loading error:",
+                        error
+                    );
+
+                    setupScrollHeader();
+
+                }
+
+            }
+
+
+            /* =====================================================
+               2. EVENT DELEGATION
+            ===================================================== */
+
+            document.addEventListener(
+                "click",
+                function (event) {
+
+
+                    const dropdownBtn =
+                        event.target.closest(
+                            ".pm-nav-dropdown-button"
+                        );
+
+
+                    if (dropdownBtn) {
+
+                        event.stopPropagation();
+
+
+                        const currentDropdown =
+                            dropdownBtn.closest(
+                                ".pm-nav-dropdown"
+                            );
+
+
+                        const isOpen =
+                            currentDropdown.classList.contains(
+                                "is-open"
+                            );
+
+
+                        document
+                            .querySelectorAll(
+                                ".pm-nav-dropdown"
+                            )
+                            .forEach(
+                                d => {
+
+                                    d.classList.remove(
+                                        "is-open"
+                                    );
+
+
+                                    const btn =
+                                        d.querySelector(
+                                            ".pm-nav-dropdown-button"
+                                        );
+
+
+                                    if (btn) {
+
+                                        btn.setAttribute(
+                                            "aria-expanded",
+                                            "false"
+                                        );
+
+                                    }
+
+                                }
+                            );
+
+
+                        if (!isOpen) {
+
+                            currentDropdown.classList.add(
+                                "is-open"
+                            );
+
+
+                            dropdownBtn.setAttribute(
+                                "aria-expanded",
+                                "true"
+                            );
+
+                        }
+
+
+                        return;
+
+                    }
+
+
+                    if (
+                        !event.target.closest(
+                            ".pm-nav-dropdown"
+                        )
+                    ) {
+
+                        document
+                            .querySelectorAll(
+                                ".pm-nav-dropdown"
+                            )
+                            .forEach(
+                                d => {
+
+                                    d.classList.remove(
+                                        "is-open"
+                                    );
+
+
+                                    const btn =
+                                        d.querySelector(
+                                            ".pm-nav-dropdown-button"
+                                        );
+
+
+                                    if (btn) {
+
+                                        btn.setAttribute(
+                                            "aria-expanded",
+                                            "false"
+                                        );
+
+                                    }
+
+                                }
+                            );
+
+                    }
+
+
+                    /* MOBILE NAV */
+
+                    const mobileToggle =
+                        event.target.closest(
+                            "#mobileToggle"
+                        );
+
+
+                    if (mobileToggle) {
+
+                        event.stopPropagation();
+
+
+                        const mobileNav =
+                            document.getElementById(
+                                "mobileNav"
+                            );
+
+
+                        if (mobileNav) {
+
+                            const isOpen =
+                                mobileNav.classList.toggle(
+                                    "is-open"
+                                );
+
+
+                            mobileToggle.setAttribute(
+                                "aria-expanded",
+                                isOpen
+                                    ? "true"
+                                    : "false"
+                            );
+
+                        }
+
+
+                        return;
+
+                    }
+
+
+                    /* MOBILE FINANCE */
+
+                    const mobileFinanceToggle =
+                        event.target.closest(
+                            "#mobileFinanceToggle"
+                        );
+
+
+                    if (mobileFinanceToggle) {
+
+                        event.stopPropagation();
+
+
+                        const mobileFinanceLinks =
+                            document.getElementById(
+                                "mobileFinanceLinks"
+                            );
+
+
+                        if (mobileFinanceLinks) {
+
+                            const isOpen =
+                                mobileFinanceLinks.classList.toggle(
+                                    "is-open"
+                                );
+
+
+                            mobileFinanceToggle.setAttribute(
+                                "aria-expanded",
+                                isOpen
+                                    ? "true"
+                                    : "false"
+                            );
+
+                        }
+
+
+                        return;
+
+                    }
+
+
+                    /* SEARCH */
+
+                    const searchToggle =
+                        event.target.closest(
+                            "#searchToggle"
+                        );
+
+                    const mobileSearchBtn =
+                        event.target.closest(
+                            "#mobileSearchButton"
+                        );
+
+                    const searchClose =
+                        event.target.closest(
+                            "#searchClose"
+                        );
+
+                    const searchPanel =
+                        document.getElementById(
+                            "searchPanel"
+                        );
+
+
+                    if (
+                        searchToggle ||
+                        mobileSearchBtn
+                    ) {
+
+                        event.preventDefault();
+
+                        event.stopPropagation();
+
+
+                        const mobileNav =
+                            document.getElementById(
+                                "mobileNav"
+                            );
+
+
+                        if (mobileNav) {
+
+                            mobileNav.classList.remove(
+                                "is-open"
+                            );
+
+                        }
+
+
+                        if (searchPanel) {
+
+                            if (
+                                searchPanel.classList.contains(
+                                    "is-open"
+                                ) &&
+                                searchToggle
+                            ) {
+
+                                closeSearch();
+
+                            }
+
+                            else {
+
+                                openSearch();
+
+                            }
+
+                        }
+
+
+                        return;
+
+                    }
+
+
+                    if (searchClose) {
+
+                        event.preventDefault();
+
+                        closeSearch();
+
+                        return;
+
+                    }
+
+
+                    if (
+                        searchPanel &&
+                        searchPanel.classList.contains(
+                            "is-open"
+                        )
+                    ) {
+
+                        if (
+                            !searchPanel.contains(
+                                event.target
+                            )
+                        ) {
+
+                            closeSearch();
+
+                        }
+
+                    }
+
+                }
+            );
+
+
+            /* =====================================================
+               3. SEARCH
+            ===================================================== */
+
+            function openSearch() {
+
+                const searchPanel =
+                    document.getElementById(
+                        "searchPanel"
+                    );
+
+                const searchInput =
+                    document.getElementById(
+                        "siteSearch"
+                    );
+
+                const searchToggle =
+                    document.getElementById(
+                        "searchToggle"
+                    );
+
+
+                if (!searchPanel) {
+                    return;
+                }
+
+
+                searchPanel.classList.add(
+                    "is-open"
+                );
+
+
+                if (searchToggle) {
+
+                    searchToggle.setAttribute(
+                        "aria-expanded",
+                        "true"
+                    );
+
+                    searchToggle.setAttribute(
+                        "aria-label",
+                        "Close search"
+                    );
+
+                }
+
+
+                if (searchInput) {
+
+                    setTimeout(
+                        function () {
+                            searchInput.focus();
+                        },
+                        100
+                    );
+
+                }
+
+            }
+
+
+            function closeSearch() {
+
+                const searchPanel =
+                    document.getElementById(
+                        "searchPanel"
+                    );
+
+                const searchInput =
+                    document.getElementById(
+                        "siteSearch"
+                    );
+
+                const searchResults =
+                    document.getElementById(
+                        "searchResults"
+                    );
+
+                const searchToggle =
+                    document.getElementById(
+                        "searchToggle"
+                    );
+
+
+                if (!searchPanel) {
+                    return;
+                }
+
+
+                searchPanel.classList.remove(
+                    "is-open"
+                );
+
+
+                if (searchToggle) {
+
+                    searchToggle.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                    searchToggle.setAttribute(
+                        "aria-label",
+                        "Open search"
+                    );
+
+                }
+
+
+                if (searchInput) {
+
+                    searchInput.value = "";
+
+                }
+
+
+                if (searchResults) {
+
+                    searchResults.innerHTML = "";
+
+                }
+
+            }
+
+
+            document.addEventListener(
+                "keydown",
+                function (event) {
+
+                    if (
+                        event.key === "Escape"
+                    ) {
+
+                        closeSearch();
+
+                    }
+
+                }
+            );
+
+
+            document.addEventListener(
+                "input",
+                function (event) {
+
+                    if (
+                        event.target.id !==
+                        "siteSearch"
+                    ) {
+                        return;
+                    }
+
+
+                    const query =
+                        event.target.value
+                            .trim()
+                            .toLowerCase();
+
+
+                    const searchResults =
+                        document.getElementById(
+                            "searchResults"
+                        );
+
+
+                    if (!searchResults) {
+                        return;
+                    }
+
+
+                    if (
+                        query.length === 0
+                    ) {
+
+                        searchResults.innerHTML =
+                            "";
+
+                        return;
+
+                    }
+
+
+                    const searchablePages = [
+
+                        {
+                            title:
+                                "Paycheck Tax Calculator",
+
+                            url:
+                                "/paycheck-tax-calculator/",
+
+                            description:
+                                "Calculate estimated net pay and paycheck taxes."
+                        },
+
+                        {
+                            title:
+                                "Take-Home Pay Calculator",
+
+                            url:
+                                "/take-home-pay-calculator/",
+
+                            description:
+                                "Estimate your paycheck after taxes and deductions."
+                        },
+
+                        {
+                            title:
+                                "Hourly Paycheck Calculator",
+
+                            url:
+                                "/hourly-paycheck-calculator/",
+
+                            description:
+                                "Calculate paycheck income from hourly wages."
+                        },
+
+                        {
+                            title:
+                                "Overtime Pay Calculator",
+
+                            url:
+                                "/overtime-pay-calculator/",
+
+                            description:
+                                "Estimate overtime pay and total wages."
+                        },
+
+                        {
+                            title:
+                                "Salary Paycheck Calculator",
+
+                            url:
+                                "/salary-paycheck-calculator/",
+
+                            description:
+                                "Break down salary into paycheck amounts."
+                        },
+
+                        {
+                            title:
+                                "Weekly Paycheck Calculator",
+
+                            url:
+                                "/weekly-paycheck-calculator/",
+
+                            description:
+                                "Estimate weekly take-home pay."
+                        },
+
+                        {
+                            title:
+                                "Biweekly Paycheck Calculator",
+
+                            url:
+                                "/biweekly-paycheck-calculator/",
+
+                            description:
+                                "Estimate take-home pay every two weeks."
+                        },
+
+                        {
+                            title:
+                                "Monthly Paycheck Calculator",
+
+                            url:
+                                "/monthly-paycheck-calculator/",
+
+                            description:
+                                "Estimate monthly paycheck income."
+                        },
+
+                        {
+                            title:
+                                "Income Overview",
+
+                            url:
+                                "/income/",
+
+                            description:
+                                "Learn about income, earnings and take-home pay."
+                        },
+
+                        {
+                            title:
+                                "Finance Overview",
+
+                            url:
+                                "/finance/",
+
+                            description:
+                                "Explore personal finance guides."
+                        },
+
+                        {
+                            title:
+                                "Budgeting Guides",
+
+                            url:
+                                "/finance/budgeting/",
+
+                            description:
+                                "Learn practical budgeting strategies."
+                        }
+
+                    ];
+
+
+                    const matches =
+                        searchablePages.filter(
+                            page =>
+                                page.title
+                                    .toLowerCase()
+                                    .includes(query) ||
+
+                                page.description
+                                    .toLowerCase()
+                                    .includes(query)
+                        );
+
+
+                    if (
+                        matches.length === 0
+                    ) {
+
+                        searchResults.innerHTML =
+                            `<p class="pm-search-no-results">
+                                No results found for
+                                "${escapeHTML(query)}"
+                            </p>`;
+
+                        return;
+
+                    }
+
+
+                    searchResults.innerHTML =
+                        matches
+                            .map(
+                                item => `
+
+                                    <a
+                                        href="${item.url}"
+                                        class="pm-search-result-item">
+
+                                        <span
+                                            class="pm-search-result-title">
+
+                                            ${escapeHTML(
+                                    item.title
+                                )}
+
+                                        </span>
+
+                                        <span
+                                            class="pm-search-result-desc">
+
+                                            ${escapeHTML(
+                                    item.description
+                                )}
+
+                                        </span>
+
+                                    </a>
+
+                                `
+                            )
+                            .join("");
+
+                }
+            );
+
+
+            function escapeHTML(str) {
+
+                return str.replace(
+                    /[&<>'"]/g,
+                    tag => ({
+                        "&":
+                            "&amp;",
+
+                        "<":
+                            "&lt;",
+
+                        ">":
+                            "&gt;",
+
+                        "'":
+                            "&#39;",
+
+                        '"':
+                            "&quot;"
+
+                    }[tag] || tag)
+                );
+
+            }
+
+
+            /* =====================================================
+               4. SCROLL HEADER
+            ===================================================== */
+
+            function setupScrollHeader() {
+
+                const header =
+                    document.getElementById(
+                        "site-header"
+                    );
+
+
+                if (!header) {
+                    return;
+                }
+
+
+                window.addEventListener(
+                    "scroll",
+                    function () {
+
+                        if (
+                            window.scrollY > 20
+                        ) {
+
+                            header.classList.add(
+                                "is-scrolled"
+                            );
+
+                        }
+
+                        else {
+
+                            header.classList.remove(
+                                "is-scrolled"
+                            );
+
+                        }
+
+                    },
+                    {
+                        passive: true
+                    }
+                );
+
+            }
+
+        })();
+
+    </script>
+
+</body>
+
+</html>
