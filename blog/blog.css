@@ -76,4 +76,24 @@
   .blog-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .blog-toc-widget { position: static; }
 }
-@media print { .blog-sidebar, .blog-bottom, .blog-progress { display: none; } .blog-layout { display: block; } }
+.blog-index { padding: 0; }
+.blog-col { min-width: 0; }
+.blog-sidebar { min-width: 0; }
+.blog-ad { grid-column: 1 / -1; min-height: 280px; text-align: center; margin-bottom: 24px; }
+.blog-ad small { display: block; font-size: .7rem; opacity: .6; margin-bottom: 4px; }
+@media (max-width: 900px) {
+  .blog-sidebar { display: contents; }
+  .blog-search-widget { order: -1; }
+}
+.blog-author { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 24px; }
+.blog-avatar { border-radius: 50%; object-fit: cover; flex: none; }
+.blog-byline a { color: inherit; }
+/* Desktop: the sidebar already lists "On this page", so hide the article's own copy */
+@media (min-width: 901px) {
+  .blog-main .layout { grid-template-columns: minmax(0, 1fr) !important; }
+  .blog-main .layout > aside { position: static; }
+  .blog-main .layout > aside.toc,
+  .blog-main .layout nav[aria-label="On this page"],
+  .blog-main .layout > aside.side > :first-child { display: none; }
+}
+@media print { .blog-ad { display: none; } .blog-sidebar, .blog-bottom, .blog-progress { display: none; } .blog-layout { display: block; } }

@@ -6,6 +6,8 @@
 <title>Blog - Page 2 | PaycheckMint</title>
 <meta name="description" content="Guides, tips and updates from PaycheckMint.">
 <link rel="canonical" href="https://paycheckmint.com/blog/page/2/">
+<script src="/blog/blog.js" defer></script>
+
 <link rel="prev" href="https://paycheckmint.com/blog/">
 <meta name="google-site-verification" content="8yQ33aFpMoSYtjT4ZoYkUbbboYLkuMKB64Pq01gd3Z4" />
 <meta name="google-adsense-account" content="ca-pub-5238086737098690">
@@ -391,7 +393,8 @@
             display: flex;
             gap: 18px;
             overflow-x: auto;
-            scroll-behavior: smooth;
+            /* scroll-behavior: smooth removed: the JS already passes behavior: "smooth" for arrows/dots,
+               and CSS smooth + snap can animate the off-screen track during load (can break LCP) */
             scroll-snap-type: x mandatory;
             scrollbar-width: none;
             -ms-overflow-style: none;
@@ -448,30 +451,35 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 6px;
+            gap: 0;
             flex: 1;
         }
 
+        /* 24x24 touch target; the visible dot is drawn by ::before */
         .pm-carousel-dot {
-            width: 7px;
-            height: 7px;
+            position: relative;
+            width: 24px;
+            height: 24px;
             padding: 0;
             border: 0;
-            border-radius: 50%;
-            background: #CBD5D0;
+            background: transparent;
             cursor: pointer;
-            transition: width .2s ease, background .2s ease;
-            position: relative;
         }
 
-        /* larger invisible tap area, no layout change */
         .pm-carousel-dot::before {
             content: "";
             position: absolute;
-            inset: -9px -5px;
+            top: 50%;
+            left: 50%;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #CBD5D0;
+            transform: translate(-50%, -50%);
+            transition: background .2s ease;
         }
 
-        .pm-carousel-dot.active {
+        .pm-carousel-dot.active::before {
             width: 22px;
             border-radius: 10px;
             background: var(--home-primary);
@@ -565,8 +573,12 @@
             line-height: 1.6;
         }
 
+        .pm-tool-card.featured h3 {
+            color: #fff;
+        }
+
         .pm-tool-card.featured p {
-            color: rgba(255, 255, 255, .76);
+            color: rgba(255, 255, 255, .88);
         }
 
         .pm-tool-link {
@@ -971,6 +983,7 @@
         }
 
         .pm-final-box h2 {
+            color: #fff;
             position: relative;
             z-index: 2;
             max-width: 650px;
@@ -985,7 +998,7 @@
             z-index: 2;
             max-width: 620px;
             margin: 14px 0 0;
-            color: rgba(255, 255, 255, .78);
+            color: rgba(255, 255, 255, .88);
             line-height: 1.65;
         }
 
@@ -1183,7 +1196,7 @@
             }
 
             .pm-carousel-dots {
-                gap: 5px;
+                gap: 0;
             }
 
             .pm-final-actions {
@@ -1702,6 +1715,8 @@
   <h1>Blog</h1>
   <p>Guides, tips and updates from PaycheckMint.</p>
 </header>
+<div class="blog-layout blog-index">
+<div class="blog-col">
 <section class="blog-grid">
     <article class="blog-card">
       <a href="/blog/why-is-my-paycheck-smaller-than-expected/">
@@ -1715,7 +1730,7 @@
     </article>
     <article class="blog-card">
       <a href="/blog/salary-to-live-comfortably-america-2027/">
-        <img class="blog-thumb" src="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;800&#x27; height=&#x27;450&#x27;%3E%3Crect width=&#x27;100%25&#x27; height=&#x27;100%25&#x27; fill=&#x27;%23e6efe9&#x27;/%3E%3C/svg%3E" alt="How Much Salary Do You Need to Live Comfortably in America in 2027?" loading="lazy">
+        <img class="blog-thumb" src="https://paycheckmint.com/images/salary-to-live-comfortably-america-2027.webp" alt="How Much Salary Do You Need to Live Comfortably in America in 2027?" loading="lazy">
         <div class="blog-body">
           <time class="blog-date" datetime="2026-11-11">Nov 11, 2026</time>
           <h2 class="blog-title">How Much Salary Do You Need to Live Comfortably in America in 2027?</h2>
@@ -1735,7 +1750,7 @@
     </article>
     <article class="blog-card">
       <a href="/blog/2027-tax-brackets-explained/">
-        <img class="blog-thumb" src="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;800&#x27; height=&#x27;450&#x27;%3E%3Crect width=&#x27;100%25&#x27; height=&#x27;100%25&#x27; fill=&#x27;%23e6efe9&#x27;/%3E%3C/svg%3E" alt="2027 Tax Brackets Explained: How Much Will You Pay?" loading="lazy">
+        <img class="blog-thumb" src="https://paycheckmint.com/images/2027-tax-brackets-explained.webp" alt="2027 Tax Brackets Explained: How Much Will You Pay?" loading="lazy">
         <div class="blog-body">
           <time class="blog-date" datetime="2026-11-09">Nov 9, 2026</time>
           <h2 class="blog-title">2027 Tax Brackets Explained: How Much Will You Pay?</h2>
@@ -1750,6 +1765,9 @@
 <span class="current" aria-current="page">2</span>
 <span class="disabled">Older &raquo;</span>
 </nav>
+</div>
+<aside class="blog-sidebar" aria-label="Sidebar"><div class="blog-widget blog-search-widget"><h3>Search</h3><input type="search" class="blog-search" placeholder="Search articles&hellip;" aria-label="Search articles" data-blog-search><ul class="blog-results" data-blog-results></ul></div><div class="blog-widget"><h3>Popular posts</h3><a class="blog-mini" href="/blog/2027-tax-brackets-explained/"><img src="https://paycheckmint.com/images/2027-tax-brackets-explained.webp" alt="" width="72" height="72" loading="lazy"><span><span class="blog-mini-title">2027 Tax Brackets Explained: How Much Will You Pay?</span><time class="blog-date" datetime="2026-11-09">Nov 9, 2026</time></span></a><a class="blog-mini" href="/blog/why-is-my-paycheck-smaller-than-expected/"><img src="https://paycheckmint.com/images/why-is-my-paycheck-smaller-than-expected.webp" alt="" width="72" height="72" loading="lazy"><span><span class="blog-mini-title">Why Is My Paycheck Smaller Than Expected? 10 Common Reasons</span><time class="blog-date" datetime="2026-11-18">Nov 18, 2026</time></span></a><a class="blog-mini" href="/blog/2027-standard-deduction/"><img src="https://paycheckmint.com/images/2027-standard-deduction.webp" alt="" width="72" height="72" loading="lazy"><span><span class="blog-mini-title">2027 Standard Deduction: New Amounts for Every Filing Status</span><time class="blog-date" datetime="2026-11-10">Nov 10, 2026</time></span></a><a class="blog-mini" href="/blog/how-payroll-taxes-work/"><img src="https://paycheckmint.com/images/how-payroll-taxes-work.webp" alt="" width="72" height="72" loading="lazy"><span><span class="blog-mini-title">How Payroll Taxes Work: What Employees and Employers Pay</span><time class="blog-date" datetime="2026-11-18">Nov 18, 2026</time></span></a></div><div class="blog-widget"><h3>Recent posts</h3><a class="blog-mini" href="/blog/2027-social-security-tax-cap-jump/"><img src="https://paycheckmint.com/images/2027-social-security-tax-cap-jump.webp" alt="" width="72" height="72" loading="lazy"><span><span class="blog-mini-title">The 2027 Social Security Tax Cap Jump: Who Pays More?</span><time class="blog-date" datetime="2026-12-14">Dec 14, 2026</time></span></a><a class="blog-mini" href="/blog/holiday-debt-payoff-calculator/"><img src="https://paycheckmint.com/images/holiday-debt-payoff-calculator-2027.webp" alt="" width="72" height="72" loading="lazy"><span><span class="blog-mini-title">Holiday Debt Payoff Calculator: How to Pay Off Christmas Purchases in 2027</span><time class="blog-date" datetime="2026-12-13">Dec 13, 2026</time></span></a><a class="blog-mini" href="/blog/black-friday-weekend-shoppers-last-years-holiday-debt/"><img src="https://paycheckmint.com/images/black-friday-weekend-shoppers-last-years-holiday-debt.webp" alt="" width="72" height="72" loading="lazy"><span><span class="blog-mini-title">88% Will Shop Black Friday Weekend. Many Still Owe Last Year’s Bills.</span><time class="blog-date" datetime="2026-11-26">Nov 26, 2026</time></span></a><a class="blog-mini" href="/blog/year-end-bonus-roth-conversion-medicare-surcharge/"><img src="https://paycheckmint.com/images/year-end-bonus-roth-conversion-medicare-surcharge.webp" alt="" width="72" height="72" loading="lazy"><span><span class="blog-mini-title">That Year-End Bonus Could Cost You $5,900+ in Medicare Surcharges</span><time class="blog-date" datetime="2026-11-26">Nov 26, 2026</time></span></a><a class="blog-mini" href="/blog/medicare-part-b-premium-hike-2027/"><img src="https://paycheckmint.com/images/medicare-part-b-premium-hike-2027.webp" alt="" width="72" height="72" loading="lazy"><span><span class="blog-mini-title">Medicare Part B Premium Hike 2027: How Much of Your COLA Is Really Left?</span><time class="blog-date" datetime="2026-11-21">Nov 21, 2026</time></span></a></div><div class="blog-widget blog-toc-widget" data-blog-toc-widget hidden><h3>On this page</h3><nav class="blog-toc" data-blog-toc></nav></div></aside>
+</div>
 </main>
 <footer class="pm-footer">
 
